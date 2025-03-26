@@ -98,3 +98,34 @@ bool GameBoard::isGameOver() const
 
     return true;
 }
+
+bool GameBoard::isValidLocations(const Location &start,
+                                 const Location &destination) const
+{
+    // Check that all locations are inside board
+    if ((start.x < 0) || (start.x > 3) || (start.y < 0) || start.y > 4)
+    {
+        return false;
+    }
+    else if ((destination.x < 0) || (destination.x > 3) || (destination.y < 0)
+             || destination.y > 4)
+    {
+        return false;
+    }
+    // Check that start location has a button
+    else if ((board_.at(start.y).at(start.x)->getSymbol() != GREEN) &&
+             board_.at(start.y).at(start.x)->getSymbol() != RED)
+    {
+        return false;
+    }
+    // Check that destination location is an empty hole
+    else if (board_.at(destination.y).at(destination.x)->getSymbol()
+             != EMPTY_HOLE)
+    {
+        return false;
+    }
+    else
+    {
+        return true;
+    }
+}

@@ -14,11 +14,11 @@ const char RED = 'R';
 const char EMPTY_HOLE = 'o';
 const char NOT_USABLE = ' ';
 
-// Location struct is copied from the example in the assignment
+// Location struct is mostly copied from the example in the assignment
 struct Location
 {
-    unsigned int x;
-    unsigned int y;
+    int x;
+    int y;
     bool operator==(const Location& rhs) const
     {
         return x == rhs.x and y == rhs.y;
