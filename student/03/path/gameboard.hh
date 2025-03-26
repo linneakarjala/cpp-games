@@ -67,6 +67,11 @@ private:
     // The actual board
     std::vector<std::vector<std::shared_ptr<Button>>> board_;
 
+    // Check that there are only empty holes on the vertical line from start
+    // to destination location. Return false if there are other buttons.
+    bool move_vertical(const Location& start, const Location& destination);
+    bool move_horizontal(const Location& start, const Location& destination);
+
 };
 
 #endif // GAMEBOARD_HH

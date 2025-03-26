@@ -129,3 +129,52 @@ bool GameBoard::isValidLocations(const Location &start,
         return true;
     }
 }
+
+// Only works vertically at this point
+bool GameBoard::move(const Location &start, const Location &destination)
+{
+    std::shared_ptr<Button> moving_button = board_.at(start.y).at(start.x);
+    std::shared_ptr<Button> empty_hole =
+        board_.at(destination.y).at(destination.x);
+
+    // Check if move is possible
+    if (not move_vertical(start, destination))
+    {
+        return false;
+    }
+    // Update gameboard
+    else
+    {
+        board_.at(destination.y).at(destination.x) = moving_button;
+        board_.at(start.y).at(start.x) = empty_hole;
+        return true;
+    }
+}
+
+bool GameBoard::move_vertical(const Location &start, const Location &destination)
+{
+    // If start is above destination
+    if (start.y < destination.y)
+    {
+        for (int i = start.y + 1; i <= destination.y; i++)
+        {
+            if (board_.at(i).at(start.x)->getSymbol() != EMPTY_HOLE)
+            {
+                return false;
+            }
+        }
+    }
+    // If start is below destination
+    else
+    {
+        for (int i = start.y - 1; i >= destination.y; i--)
+        {
+            if (board_.at(i).at(start.x)->getSymbol() != EMPTY_HOLE)
+            {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
