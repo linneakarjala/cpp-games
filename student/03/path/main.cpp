@@ -4,7 +4,7 @@
 /* Path
  *
  * Desc:
- *  This program generates a Path puzzle. The board is ROWS x COLUMNS (5x4),
+ * This program generates a Path puzzle. The board is COLUMNS x ROWS (4x5),
  * and every round the player chooses a source point and a target point
  * (totally four numbers), making the given button to be moved to the target
  * position (if possible). The game checks if the user-given move can be made.

@@ -10,5 +10,5 @@ Button::~Button()
 
 void Button::print()
 {
-    std::cout < symbol_;
+    std::cout << symbol_ << " ";
 }

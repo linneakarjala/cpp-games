@@ -1,9 +1,18 @@
 #ifndef GAMEBOARD_HH
 #define GAMEBOARD_HH
+#include "button.hh"
+#include <memory>
+#include <vector>
 
 // Gameboard size
 const unsigned int ROWS = 5;
 const unsigned int COLUMNS = 4;
+
+// Constant characters in board
+const char GREEN = 'G';
+const char RED = 'R';
+const char EMPTY_HOLE = 'o';
+const char NOT_USABLE = ' ';
 
 // Location struct is copied from the example in the assignment
 struct Location
@@ -23,13 +32,14 @@ struct Location
 class GameBoard
 {
 public:
-    // Constructor
+    // Constructor. Creates a 4 * 5 sized board full of spaces.
     GameBoard();
 
     // Destructor
     virtual ~GameBoard();
 
-    // Fill the gameboard initially.
+    // Fill the gameboard initially: green buttons on top row, red buttons on
+    // bottom row and empty holes in the middle.
     void initialFill();
 
     // Print the gameboard.
@@ -54,6 +64,8 @@ public:
     bool move(const Location& start, const Location& destination);
 
 private:
+    // The actual board
+    std::vector<std::vector<std::shared_ptr<Button>>> board_;
 
 };
 
