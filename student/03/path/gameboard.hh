@@ -70,6 +70,9 @@ private:
     // Check that there are only empty holes on the vertical line from start
     // to destination location. Return false if there are other buttons.
     bool move_vertical(const Location& start, const Location& destination);
+
+    // Check that there are only empty holes on the horizontal line from start
+    // to destination location. Return false if there are other buttons.
     bool move_horizontal(const Location& start, const Location& destination);
 
 };

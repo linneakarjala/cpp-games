@@ -130,25 +130,58 @@ bool GameBoard::isValidLocations(const Location &start,
     }
 }
 
-// Only works vertically at this point
 bool GameBoard::move(const Location &start, const Location &destination)
 {
     std::shared_ptr<Button> moving_button = board_.at(start.y).at(start.x);
     std::shared_ptr<Button> empty_hole =
         board_.at(destination.y).at(destination.x);
 
-    // Check if move is possible
-    if (not move_vertical(start, destination))
+    // Copy locations to update during moving process
+    Location new_start = start;
+    Location next_dest;
+
+    // If start and destination are on different rows
+    if (new_start.y != destination.y)
     {
-        return false;
+        // If start is not in vector's column 1 (where it can move vertically)
+        if (new_start.x != 1)
+        {
+            next_dest = {1, new_start.y};
+            // Move to column 1
+            if (move_horizontal(new_start, next_dest))
+            {
+                new_start.x = 1;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        next_dest = {1, destination.y};
+        // Move to destination row
+        if (move_vertical(new_start, next_dest))
+        {
+            new_start.y = destination.y;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    // If not already in destination
+    if (new_start.x != destination.x)
+    {
+        // Move to destination
+        if (not move_horizontal(new_start, destination))
+        {
+            return false;
+        }
     }
     // Update gameboard
-    else
-    {
-        board_.at(destination.y).at(destination.x) = moving_button;
-        board_.at(start.y).at(start.x) = empty_hole;
-        return true;
-    }
+    board_.at(destination.y).at(destination.x) = moving_button;
+    board_.at(start.y).at(start.x) = empty_hole;
+    return true;
 }
 
 bool GameBoard::move_vertical(const Location &start, const Location &destination)
@@ -170,6 +203,34 @@ bool GameBoard::move_vertical(const Location &start, const Location &destination
         for (int i = start.y - 1; i >= destination.y; i--)
         {
             if (board_.at(i).at(start.x)->getSymbol() != EMPTY_HOLE)
+            {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+bool GameBoard::move_horizontal(const Location &start, const Location &destination)
+{
+    // If start is on left side of destination
+    if (start.x < destination.x)
+    {
+        for (int i = start.x + 1; i <= destination.x; i++)
+        {
+            if (board_.at(start.y).at(i)->getSymbol() != EMPTY_HOLE)
+            {
+                return false;
+            }
+        }
+    }
+    // If start is on right side of destination
+    else
+    {
+        for (int i = start.x - 1; i >= destination.x; i--)
+        {
+            if (board_.at(start.y).at(i)->getSymbol() != EMPTY_HOLE)
             {
                 return false;
             }
