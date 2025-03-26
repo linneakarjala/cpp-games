@@ -14,6 +14,9 @@ public:
     // Prints the symbol of the button.
     void print();
 
+    // Return button's symbol
+    char getSymbol();
+
 private:
     char symbol_;
 };

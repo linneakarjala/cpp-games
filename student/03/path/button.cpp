@@ -12,3 +12,8 @@ void Button::print()
 {
     std::cout << symbol_ << " ";
 }
+
+char Button::getSymbol()
+{
+    return symbol_;
+}

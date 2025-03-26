@@ -75,3 +75,26 @@ void GameBoard::print() const
 
     std::cout << "===============" << std::endl;
 }
+
+bool GameBoard::isGameOver() const
+{
+    // Check that top row is all red
+    for (std::shared_ptr<Button> top_row_button : board_.at(0))
+    {
+        if (top_row_button->getSymbol() != RED)
+        {
+            return false;
+        }
+    }
+
+    // Check that bottom row is all green
+    for (std::shared_ptr<Button> bottom_row_button : board_.at(ROWS - 1))
+    {
+        if (bottom_row_button->getSymbol() != GREEN)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
