@@ -239,3 +239,8 @@ bool GameBoard::move_horizontal(const Location &start, const Location &destinati
 
     return true;
 }
+
+std::vector<std::vector<std::shared_ptr<Button> > > GameBoard::getBoard()
+{
+    return board_;
+}
