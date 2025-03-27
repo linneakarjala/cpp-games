@@ -15,6 +15,7 @@ private slots:
     void cleanupTestCase();
     void init();
     void valid_move();
+    void invalid_move();
 
 private:
     // Board to try tests on
@@ -47,8 +48,7 @@ void tst_pathtest::valid_move()
     Location start = {1, 0};
     Location destination = {2, 2};
 
-    QVERIFY2(testBoard_.move(start, destination) == true,
-             "Method move returns false when it should return true");
+    bool move_succeeded = testBoard_.move(start, destination);
 
     // Access the boards in vector form
     std::vector<std::vector<std::shared_ptr<Button>>> test_board =
@@ -77,6 +77,41 @@ void tst_pathtest::valid_move()
                      "Test board is incorrect");
         }
     }
+
+    QVERIFY2(move_succeeded == true,
+             "Method move returns false when it should return true");
+}
+
+void tst_pathtest::invalid_move()
+{
+    // Start and destination for move
+    Location start = {0, 0};
+    Location destination = {2, 2};
+
+    bool move_succeeded = testBoard_.move(start, destination);
+
+    // Access the boards in vector form
+    std::vector<std::vector<std::shared_ptr<Button>>> test_board =
+        testBoard_.getBoard();
+    std::vector<std::vector<std::shared_ptr<Button>>> correct_board =
+        correctBoard_.getBoard();
+
+    std::cout << "Test board after move:" << std::endl;
+    testBoard_.print();
+
+    // Compare all spots on test board to correct board
+    for (unsigned int row = 0; row < ROWS - 1; row++)
+    {
+        for (unsigned int column = 0; column < COLUMNS; column++)
+        {
+            QVERIFY2(test_board.at(row).at(column)->getSymbol() ==
+                         correct_board.at(row).at(column)->getSymbol(),
+                     "Test board is incorrect");
+        }
+    }
+
+    QVERIFY2(move_succeeded == false,
+             "Method move returns true when it should return false");
 }
 
 QTEST_APPLESS_MAIN(tst_pathtest)
