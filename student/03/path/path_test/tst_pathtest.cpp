@@ -14,8 +14,10 @@ private slots:
     void initTestCase();
     void cleanupTestCase();
     void init();
-    void valid_move();
-    void invalid_move();
+    void test_valid_move();
+    void test_invalid_move();
+    void test_isValidLocations();
+    void test_isValidLocations_data();
 
 private:
     // Board to try tests on
@@ -23,6 +25,7 @@ private:
     // Board to compare to
     GameBoard correctBoard_;
 };
+Q_DECLARE_METATYPE(Location)
 
 tst_pathtest::tst_pathtest() {}
 
@@ -42,7 +45,7 @@ void tst_pathtest::init()
     correctBoard_.initialFill();
 }
 
-void tst_pathtest::valid_move()
+void tst_pathtest::test_valid_move()
 {
     // Start and destination for move
     Location start = {1, 0};
@@ -82,7 +85,7 @@ void tst_pathtest::valid_move()
              "Method move returns false when it should return true");
 }
 
-void tst_pathtest::invalid_move()
+void tst_pathtest::test_invalid_move()
 {
     // Start and destination for move
     Location start = {0, 0};
@@ -112,6 +115,41 @@ void tst_pathtest::invalid_move()
 
     QVERIFY2(move_succeeded == false,
              "Method move returns true when it should return false");
+}
+
+void tst_pathtest::test_isValidLocations()
+{
+    QFETCH(Location, start);
+    QFETCH(Location, destination);
+    QFETCH(bool, is_valid);
+
+    QVERIFY2(testBoard_.isValidLocations(start, destination) == is_valid,
+             "Method isValidLocations is faulty.");
+}
+
+void tst_pathtest::test_isValidLocations_data()
+{
+    QTest::addColumn<Location>("start");
+    QTest::addColumn<Location>("destination");
+    QTest::addColumn<bool>("is_valid");
+
+    // Keep in mind that coordinates are one smaller than on physical board due
+    // to vector indexing
+    QTest::newRow("Start outside board") << Location{4, 4} << Location{2, 2} <<
+        false;
+    QTest::newRow("Destination outside board") << Location{0, 0} <<
+        Location{4, 4} << false;
+    QTest::newRow("Start in unusable spot") << Location{0, 1} << Location{2, 2}
+        << false;
+    QTest::newRow("Destination in unusable spot") << Location{0, 0} <<
+        Location{0, 1} << false;
+    QTest::newRow("Empty start") << Location{1, 1} << Location{2, 2} << false;
+    QTest::newRow("Occupied destination") << Location{0, 0} << Location{1, 0}
+        << false;
+    QTest::newRow("Valid locations but unable to move") << Location{0, 0} <<
+        Location{2, 2} << true;
+    QTest::newRow("Valid locations and able to move") << Location{1, 0} <<
+        Location{2, 2} << true;
 }
 
 QTEST_APPLESS_MAIN(tst_pathtest)
