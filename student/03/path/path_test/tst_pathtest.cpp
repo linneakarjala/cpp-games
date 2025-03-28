@@ -13,9 +13,18 @@ public:
 private slots:
     void initTestCase();
     void cleanupTestCase();
+
+    // Create and fill up gameboards used for testing
     void init();
+
+    // Test that a valid move updates the board correcly and returns true
     void test_valid_move();
+
+    // Test that an invalid move doesn't change the board and returns false
     void test_invalid_move();
+
+    // Data driven tests to ensure program correctly recognizes valid and
+    // invalid locations for move
     void test_isValidLocations();
     void test_isValidLocations_data();
 

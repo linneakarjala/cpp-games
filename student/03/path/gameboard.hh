@@ -63,6 +63,7 @@ public:
     // the given locations.
     bool move(const Location& start, const Location& destination);
 
+    // Return the board in vector form
     std::vector<std::vector<std::shared_ptr<Button>>> getBoard();
 
 private:

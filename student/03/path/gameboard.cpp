@@ -7,6 +7,7 @@ GameBoard::GameBoard()
     std::shared_ptr<Button> new_button = std::make_shared<Button>
         (Button(NOT_USABLE));
     std::vector<std::shared_ptr<Button>> board_row;
+
     for (unsigned int column = 0; column < COLUMNS; column++)
     {
         std::shared_ptr<Button> to_add = new_button;
@@ -136,7 +137,7 @@ bool GameBoard::move(const Location &start, const Location &destination)
     std::shared_ptr<Button> empty_hole =
         board_.at(destination.y).at(destination.x);
 
-    // Copy locations to update during moving process
+    // Locations to update during moving process
     Location new_start = start;
     Location next_dest;
 

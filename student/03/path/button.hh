@@ -11,13 +11,14 @@ public:
     // Destructor
     virtual ~Button();
 
-    // Prints the symbol of the button.
+    // Prints the symbol of the button (and a space after).
     void print();
 
     // Return button's symbol
     char getSymbol();
 
 private:
+    // Symbol to be printed on the board
     char symbol_;
 };
 

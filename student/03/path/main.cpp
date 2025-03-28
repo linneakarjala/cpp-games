@@ -4,7 +4,7 @@
 /* Path
  *
  * Desc:
- * This program generates a Path puzzle. The board is COLUMNS x ROWS (4x5),
+ *  This program generates a Path puzzle. The board is COLUMNS x ROWS (4x5),
  * and every round the player chooses a source point and a target point
  * (totally four numbers), making the given button to be moved to the target
  * position (if possible). The game checks if the user-given move can be made.
@@ -14,6 +14,11 @@
  * button over another button.
  *  When printing the game board, green button is represented by 'G', red
  * button by 'R', empty hole by 'o', and unused position by empty space.
+ *
+ * Notes about the program and it's implementation:
+ * All spots on the board are handled as buttons, including empty holes and
+ * unusable spots. The program creates a total of four different "buttons", and
+ * saves multiple shared_ptrs to these in the gameboard.
  */
 
 using namespace std;
