@@ -2,6 +2,7 @@
 #define QUEEN_HH
 
 #include "rook.hh"
+#include "bishop.hh"
 
 /**
  * @brief The Queen class
