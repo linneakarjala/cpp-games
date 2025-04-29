@@ -4,6 +4,9 @@
 #include <QMainWindow>
 #include <QPushButton>
 #include <QLabel>
+#include <QPixmap>
+#include <vector>
+#include "chess.hh"
 
 class MainWindow : public QMainWindow
 {
@@ -16,15 +19,34 @@ public:
 private slots:
 
 private:
+    const int SQUARE_AMOUNT = 8;
     const int MARGIN = 40;
     const int SQUARE_SIZE = 80;
-    const int BOARD_SIZE = 8 * SQUARE_SIZE;
+    const int BOARD_SIZE = SQUARE_AMOUNT * SQUARE_SIZE;
     const int BUTTON_WIDTH = BOARD_SIZE / 2;
     const int BUTTON_HEIGHT = 40;
 
-    void set_board();
+    Chess* game_;
+    ChessBoard gameboard_;
+    std::vector<std::vector<QPushButton*>> gui_board_;
+
+    // Adds 8 * 8 square buttons to GUI
+    void make_board();
+
+    // Adds info label below board
     void set_info_text();
+
     void set_restart_button();
     void set_quit_button();
+
+    // Sets image to square on given coordinate. The correct piece is retrieved
+    // from the chessboard, and background color is calculated from coordinate.
+    void set_image(int row, int col);
+
+    // Returns the correct image based on background color and piece
+    QPixmap get_pixmap(std::string bg, shared_ptr<ChessPiece> piece);
+
+    // Sets correct images to all squares on board
+    void set_board();
 };
 #endif // MAINWINDOW_HH

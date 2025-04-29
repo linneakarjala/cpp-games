@@ -2,27 +2,39 @@
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 {
-    set_board();
+    make_board();
     set_info_text();
     set_restart_button();
     set_quit_button();
 
+    game_ = new Chess();
+    game_->start_game();
+    gameboard_ = game_->get_board();
+
+    set_board();
 }
 
-MainWindow::~MainWindow() {}
+MainWindow::~MainWindow()
+{
+    delete game_;
+}
 
-void MainWindow::set_board()
+void MainWindow::make_board()
 {
     // Setting the squares as buttons
-    for (int i = 0; i < 8; i++)
+    for (int i = 0; i < SQUARE_AMOUNT; i++)
     {
-        for (int j = 0; j < 8; j++)
+        std::vector<QPushButton*> row;
+        for (int j = 0; j < SQUARE_AMOUNT; j++)
         {
             QPushButton* square = new QPushButton(this);
             square->setGeometry(MARGIN + j * SQUARE_SIZE,
                                 MARGIN + i * SQUARE_SIZE, SQUARE_SIZE,
                                 SQUARE_SIZE);
+
+            row.push_back(square);
         }
+        gui_board_.push_back(row);
     }
 }
 
@@ -51,4 +63,64 @@ void MainWindow::set_quit_button()
     quit->setText("Quit");
 
     connect(quit, &QPushButton::clicked, this, &QMainWindow::close);
+}
+
+void MainWindow::set_image(int row, int col)
+{
+    // Calculate background color from coordinate
+    // bl = black, wt = white
+    std::string bg;
+    if ((row + col) % 2 == 0)
+    {
+        bg = "bl";
+    }
+    else
+    {
+        bg = "wt";
+    }
+
+    // Retrieve correct piece from chessboard
+    shared_ptr<ChessPiece> piece = gameboard_.get_piece_at(row, col);
+
+    // Get correct image
+    QPixmap image = get_pixmap(bg, piece);
+
+    // Set image to correct square
+    QPushButton* square = gui_board_.at(row).at(col);
+    square->setIcon(image);
+    square->setIconSize(square->size());
+}
+
+QPixmap MainWindow::get_pixmap(string bg, shared_ptr<ChessPiece> piece)
+{
+    std::string PREFIX = ":/pieces/";
+    std::string SUFFIX = ".png";
+    std::string filename;
+
+    if (piece == nullptr)
+    {
+        filename = PREFIX + "empty-" + bg + SUFFIX;
+    }
+    else
+    {
+        std::string name = piece->get_name();
+        std::string color = piece->get_color() == WHITE ? "wt" : "bl";
+
+        filename = PREFIX + color + "-" + name + "-on-" + bg;
+    }
+    // Converting image (png) to a pixmap
+    QPixmap image(QString::fromStdString(filename));
+
+    return image;
+}
+
+void MainWindow::set_board()
+{
+    for (int i = 0; i < SQUARE_AMOUNT; i++)
+    {
+        for (int j = 0; j < SQUARE_AMOUNT; j++)
+        {
+            set_image(i, j);
+        }
+    }
 }
