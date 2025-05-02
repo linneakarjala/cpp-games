@@ -1,0 +1,56 @@
+The gameboard visualizes the game with images of chess pieces on black or white
+squares. Below the board is an info text, telling whose turn it is or who won
+the game.
+
+RULES:
+The goal of the game is to capture the opponent's king. Each player moves one
+of their own pieces on their turn, potentially capturing opponent's pieces.
+The pieces move as follows:
+
+Pawn:
+Moves one square straight ahead towards the enemy’s side of the board. The
+first time it moves it can choose to move two squares ahead, as long as they
+are both vacant. It captures by moving to a square ahead diagonally, if the
+square is occupied by an enemy piece. If a pawn reaches the opposite end of the
+board, it turns into a queen.
+
+Knight:
+Jumps into a square which is two squares ahead horizontally or vertically, and
+one square perpendicular to that. If an enemy occupies the square, it gets
+captured.
+
+Rook:
+Can move horizontally or vertically however many squares it wants to, until it
+encounters an obstacle (another piece or a wall). If the obstacle is an enemy
+piece, the rook can also move onto that square, capturing the piece.
+
+Bishop:
+Works exactly as the Rook, except that it moves diagonally.
+
+Queen:
+Moves as a combination of the Rook and the Bishop. It glides horizontally,
+vertically or diagonally until it encounters an obstacle. If the obstacle is an
+enemy piece, the Queen can capture it.
+
+King:
+Moves exactly one square in any direction, capturing an enemy piece by taking
+over its square.
+
+GUI INTERACTION:
+The moving of a piece is initiated by clicking the wanted chesspiece on the
+board. The board will then show all the squares to which that piece can move
+in green outlines. This only works if the chesspiece belongs to the player
+whose turn it is.
+
+After clicking a piece, it is moved by clicking one of the squares with a green
+outline. If that square has an enemy piece, that enemy piece is captured.
+
+If you don't want to move the piece you clicked, you can click another one of
+your own pieces, and the program will show you the possible moves for that
+piece instead. You can also click a square that neither has a green outline nor
+has one of your own pieces, and the previous green outlines will disappear. You
+can then choose another one of your pieces to move.
+
+Clicking the Restart button returns all the pieces to their original squares,
+and starts with the white player's turn. Clicking the Quit button closes the
+game.
