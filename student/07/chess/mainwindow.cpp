@@ -33,6 +33,9 @@ void MainWindow::make_board()
                                 SQUARE_SIZE);
 
             row.push_back(square);
+            // this connection is here only now for testing purposes
+            connect(square, &QPushButton::clicked, this,
+                    &MainWindow::show_allowed_moves);
         }
         gui_board_.push_back(row);
     }
@@ -122,5 +125,52 @@ void MainWindow::set_board()
         {
             set_image(i, j);
         }
+    }
+}
+
+Coord MainWindow::find_sender_coord(QObject *square)
+{
+    int row = -1;
+    int col = -1;
+
+    // Loop through board until correct button object is found
+    for (int i = 0; i < SQUARE_AMOUNT; i++)
+    {
+        for (int j = 0; j < SQUARE_AMOUNT; j++)
+        {
+            if (gui_board_.at(i).at(j) == square)
+            {
+                row = i;
+                col = j;
+                return {row, col};
+            }
+        }
+    }
+    // Method will never actually reach this point, sender will be found inside
+    // board
+    return {row, col};
+}
+
+void MainWindow::show_allowed_moves()
+{
+    // Find coordinate of clicked square
+    Coord square = find_sender_coord(sender());
+    int row = square.row;
+    int col = square.col;
+
+    // Retrieve allowed moves for piece on given coordinate
+    shared_ptr<ChessPiece> piece = gameboard_.get_piece_at(row, col);
+    set<Coord> allowed_moves = piece->get_allowed_moves(gameboard_);
+
+    // Add green outline to all those squares
+    for (Coord coord : allowed_moves)
+    {
+        int r = coord.row;
+        int c = coord.col;
+
+        QPushButton* &allowed_square = gui_board_.at(r).at(c);
+        allowed_square->setIconSize(QSize(SQUARE_SIZE - 8, SQUARE_SIZE - 8));
+        allowed_square->setStyleSheet("border: 4px solid green");
+        colored_squares.push_back(coord);
     }
 }

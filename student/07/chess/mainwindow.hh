@@ -1,6 +1,7 @@
 #ifndef MAINWINDOW_HH
 #define MAINWINDOW_HH
 
+#include <QDebug>
 #include <QMainWindow>
 #include <QPushButton>
 #include <QLabel>
@@ -17,8 +18,10 @@ public:
     ~MainWindow();
 
 private slots:
+    // Adds green outlines to squares where clicked piece can be moved.
+    void show_allowed_moves();
 
-private:
+private:    
     const int SQUARE_AMOUNT = 8;
     const int MARGIN = 40;
     const int SQUARE_SIZE = 80;
@@ -28,7 +31,8 @@ private:
 
     Chess* game_;
     ChessBoard gameboard_;
-    std::vector<std::vector<QPushButton*>> gui_board_;
+    vector<vector<QPushButton*>> gui_board_;
+    vector<Coord> colored_squares;
 
     // Adds 8 * 8 square buttons to GUI
     void make_board();
@@ -48,5 +52,8 @@ private:
 
     // Sets correct images to all squares on board
     void set_board();
+
+    // Returns coordinate of clicked square on gui board
+    Coord find_sender_coord(QObject* square);
 };
 #endif // MAINWINDOW_HH
