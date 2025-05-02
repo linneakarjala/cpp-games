@@ -66,7 +66,6 @@ void MainWindow::make_board()
                                 SQUARE_SIZE);
 
             row.push_back(square);
-            // this connection is here only now for testing purposes
             connect(square, &QPushButton::clicked, this,
                     &MainWindow::handle_square_clicks);
         }
@@ -100,6 +99,17 @@ void MainWindow::set_quit_button()
     quit->setText("Quit");
 
     connect(quit, &QPushButton::clicked, this, &QMainWindow::close);
+}
+
+void MainWindow::set_board()
+{
+    for (int i = 0; i < SQUARE_AMOUNT; i++)
+    {
+        for (int j = 0; j < SQUARE_AMOUNT; j++)
+        {
+            set_image(i, j);
+        }
+    }
 }
 
 void MainWindow::set_image(int row, int col)
@@ -149,17 +159,6 @@ QPixmap MainWindow::get_pixmap(string bg, shared_ptr<ChessPiece> piece)
     QPixmap image(QString::fromStdString(filename));
 
     return image;
-}
-
-void MainWindow::set_board()
-{
-    for (int i = 0; i < SQUARE_AMOUNT; i++)
-    {
-        for (int j = 0; j < SQUARE_AMOUNT; j++)
-        {
-            set_image(i, j);
-        }
-    }
 }
 
 Coord MainWindow::find_sender_coord(QObject *square)
@@ -250,6 +249,22 @@ void MainWindow::try_move(Coord dest)
     }
 }
 
+void MainWindow::inactivate_piece()
+{
+    // Remove green outlines of colored squares
+    for (Coord colored : colored_squares_)
+    {
+        set_image(colored.row, colored.col);
+    }
+
+    // Empty colored squares -vector
+    colored_squares_.clear();
+
+    // Inactivate active piece and square
+    active_piece_ = nullptr;
+    active_square_ = NULL_COORD;
+}
+
 void MainWindow::update_info_text()
 {
     GameState state = game_->get_game_state();
@@ -266,20 +281,4 @@ void MainWindow::update_info_text()
     }
 
     info_->setText(info);
-}
-
-void MainWindow::inactivate_piece()
-{
-    // Remove green outlines of colored squares
-    for (Coord colored : colored_squares_)
-    {
-        set_image(colored.row, colored.col);
-    }
-
-    // Empty colored squares -vector
-    colored_squares_.clear();
-
-    // Inactivate active piece and square
-    active_piece_ = nullptr;
-    active_square_ = NULL_COORD;
 }

@@ -36,6 +36,8 @@ King:
 Moves exactly one square in any direction, capturing an enemy piece by taking
 over its square.
 
+The symbols for the different pieces can be found in the file resources.
+
 GUI INTERACTION:
 The moving of a piece is initiated by clicking the wanted chesspiece on the
 board. The board will then show all the squares to which that piece can move

@@ -13,7 +13,8 @@ public:
     King(ChessColor col);
     virtual ~King() = default;
 
-    virtual set<Coord> get_allowed_moves(ChessBoard const& board) const override;
+    virtual set<Coord> get_allowed_moves(ChessBoard const& board)
+        const override;
 
 private:
 

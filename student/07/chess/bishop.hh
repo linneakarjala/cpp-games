@@ -14,7 +14,8 @@ public:
     Bishop(ChessColor col);
     virtual ~Bishop() = default;
 
-    virtual set<Coord> get_allowed_moves(ChessBoard const& board) const override;
+    virtual set<Coord> get_allowed_moves(ChessBoard const& board)
+        const override;
 
 private:
     // If possible, adds square to allowed moves set and returns true.

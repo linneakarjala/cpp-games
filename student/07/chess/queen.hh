@@ -16,7 +16,8 @@ public:
     Queen(ChessColor col);
     virtual ~Queen() = default;
 
-    virtual set<Coord> get_allowed_moves(ChessBoard const& board) const override;
+    virtual set<Coord> get_allowed_moves(ChessBoard const& board)
+        const override;
 
 private:
 

@@ -4,10 +4,10 @@
 /* Chess
  *
  * Desc:
- *  This program generates a Chess game, that is played through a GUI. The game
- * is handled by the Chess class, which creates a ChessBoard holding pointers
- * to ChessPieces. The ChessPieces have a virtual function for retrieving their
- * allowed moves.
+ *  This program generates a simplified Chess game, that is played through a
+ * GUI. The game is handled by the Chess class, which creates a ChessBoard
+ * holding pointers to ChessPieces. The ChessPieces have a virtual function for
+ * retrieving their allowed moves.
  *  The MainWindow class generates the game and the graphic implementation, and
  * accesses the Chess methods based on clicks by the user. The graphic game
  * board is implemented as a SQUARE_AMOUNT x SQUARE_AMOUNT (8 x 8) grid of
