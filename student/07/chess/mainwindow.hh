@@ -31,6 +31,8 @@ private:
     Chess* game_;
     ChessBoard gameboard_;
     vector<vector<QPushButton*>> gui_board_;
+    QLabel* info_;
+
     vector<Coord> colored_squares_;
     shared_ptr<ChessPiece> active_piece_;
     Coord active_square_;
@@ -62,5 +64,7 @@ private:
 
     // Moves active piece to given destination if possible
     void try_move(Coord dest);
+
+    void update_info_text();
 };
 #endif // MAINWINDOW_HH

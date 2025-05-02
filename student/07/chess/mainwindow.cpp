@@ -59,10 +59,10 @@ void MainWindow::make_board()
 
 void MainWindow::set_info_text()
 {
-    QLabel* info = new QLabel(this);
-    info->setGeometry(MARGIN, MARGIN + BOARD_SIZE + MARGIN, BOARD_SIZE,
+    info_ = new QLabel(this);
+    info_->setGeometry(MARGIN, MARGIN + BOARD_SIZE + MARGIN, BOARD_SIZE,
                       BUTTON_HEIGHT);
-    info->setText("Info");
+    info_->setText("White's turn");
 }
 
 void MainWindow::set_restart_button()
@@ -197,6 +197,8 @@ void MainWindow::try_move(Coord dest)
         // Update images of start and destination square
         set_image(active_square_.row, active_square_.col);
         set_image(dest.row, dest.col);
+
+        update_info_text();
     }
     else
     {
@@ -215,4 +217,22 @@ void MainWindow::try_move(Coord dest)
     // Disactivate active piece and square
     active_piece_ = nullptr;
     active_square_ = NULL_COORD;
+}
+
+void MainWindow::update_info_text()
+{
+    GameState state = game_->get_game_state();
+    QString info;
+
+    if (state == IN_PROGRESS)
+    {
+        info = game_->get_current_turn() == WHITE ? "White's turn" :
+                           "Black's turn";
+    }
+    else
+    {
+        info = state == WHITE_WIN ? "White won!" : "Black won!";
+    }
+
+    info_->setText(info);
 }
