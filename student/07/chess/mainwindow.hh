@@ -19,6 +19,7 @@ public:
 
 private slots:
     void handle_square_clicks();
+    void restart_game();
 
 private:    
     const int SQUARE_AMOUNT = 8;

@@ -35,6 +35,14 @@ void MainWindow::handle_square_clicks()
     }
 }
 
+void MainWindow::restart_game()
+{
+    game_->start_game();
+    gameboard_ = game_->get_board();
+    set_board();
+    update_info_text();
+}
+
 void MainWindow::make_board()
 {
     // Setting the squares as buttons
@@ -71,6 +79,7 @@ void MainWindow::set_restart_button()
     restart->setGeometry(MARGIN, MARGIN + BOARD_SIZE + MARGIN + BUTTON_HEIGHT,
                          BUTTON_WIDTH, BUTTON_HEIGHT);
     restart->setText("Restart");
+    connect(restart, &QPushButton::clicked, this, &MainWindow::restart_game);
 }
 
 void MainWindow::set_quit_button()
