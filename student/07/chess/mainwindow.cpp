@@ -1,6 +1,7 @@
 #include "mainwindow.hh"
 
-MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
+MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent),
+    colored_squares_({}), active_piece_(nullptr), active_square_(NULL_COORD)
 {
     make_board();
     set_info_text();
@@ -19,6 +20,21 @@ MainWindow::~MainWindow()
     delete game_;
 }
 
+void MainWindow::handle_square_clicks()
+{
+    // Find coordinate of clicked square
+    Coord square = find_sender_coord(sender());
+
+    if (active_piece_ == nullptr)
+    {
+        show_allowed_moves(square);
+    }
+    else
+    {
+        try_move(square);
+    }
+}
+
 void MainWindow::make_board()
 {
     // Setting the squares as buttons
@@ -35,7 +51,7 @@ void MainWindow::make_board()
             row.push_back(square);
             // this connection is here only now for testing purposes
             connect(square, &QPushButton::clicked, this,
-                    &MainWindow::show_allowed_moves);
+                    &MainWindow::handle_square_clicks);
         }
         gui_board_.push_back(row);
     }
@@ -130,9 +146,6 @@ void MainWindow::set_board()
 
 Coord MainWindow::find_sender_coord(QObject *square)
 {
-    int row = -1;
-    int col = -1;
-
     // Loop through board until correct button object is found
     for (int i = 0; i < SQUARE_AMOUNT; i++)
     {
@@ -140,26 +153,19 @@ Coord MainWindow::find_sender_coord(QObject *square)
         {
             if (gui_board_.at(i).at(j) == square)
             {
-                row = i;
-                col = j;
-                return {row, col};
+                return {i, j};
             }
         }
     }
     // Method will never actually reach this point, sender will be found inside
     // board
-    return {row, col};
+    return NULL_COORD;
 }
 
-void MainWindow::show_allowed_moves()
+void MainWindow::show_allowed_moves(Coord square)
 {
-    // Find coordinate of clicked square
-    Coord square = find_sender_coord(sender());
-    int row = square.row;
-    int col = square.col;
-
     // Retrieve allowed moves for piece on given coordinate
-    shared_ptr<ChessPiece> piece = gameboard_.get_piece_at(row, col);
+    shared_ptr<ChessPiece> piece = gameboard_.get_piece_at(square);
     set<Coord> allowed_moves = piece->get_allowed_moves(gameboard_);
 
     // Add green outline to all those squares
@@ -171,6 +177,42 @@ void MainWindow::show_allowed_moves()
         QPushButton* &allowed_square = gui_board_.at(r).at(c);
         allowed_square->setIconSize(QSize(SQUARE_SIZE - 8, SQUARE_SIZE - 8));
         allowed_square->setStyleSheet("border: 4px solid green");
-        colored_squares.push_back(coord);
+        colored_squares_.push_back(coord);
     }
+
+    // Set given square and piece as active
+    active_piece_ = piece;
+    active_square_ = square;
+}
+
+void MainWindow::try_move(Coord dest)
+{
+    if (game_->make_move(active_piece_, dest))
+    {
+        qDebug() << "possible";
+
+        // Update gameboard
+        gameboard_ = game_->get_board();
+
+        // Update images of start and destination square
+        set_image(active_square_.row, active_square_.col);
+        set_image(dest.row, dest.col);
+    }
+    else
+    {
+        qDebug() << "impossible";
+    }
+
+    // Remove green outlines of colored squares
+    for (Coord colored : colored_squares_)
+    {
+        set_image(colored.row, colored.col);
+    }
+
+    // Empty colored squares -vector
+    colored_squares_.clear();
+
+    // Disactivate active piece and square
+    active_piece_ = nullptr;
+    active_square_ = NULL_COORD;
 }

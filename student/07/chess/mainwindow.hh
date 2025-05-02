@@ -18,8 +18,7 @@ public:
     ~MainWindow();
 
 private slots:
-    // Adds green outlines to squares where clicked piece can be moved.
-    void show_allowed_moves();
+    void handle_square_clicks();
 
 private:    
     const int SQUARE_AMOUNT = 8;
@@ -32,7 +31,9 @@ private:
     Chess* game_;
     ChessBoard gameboard_;
     vector<vector<QPushButton*>> gui_board_;
-    vector<Coord> colored_squares;
+    vector<Coord> colored_squares_;
+    shared_ptr<ChessPiece> active_piece_;
+    Coord active_square_;
 
     // Adds 8 * 8 square buttons to GUI
     void make_board();
@@ -55,5 +56,11 @@ private:
 
     // Returns coordinate of clicked square on gui board
     Coord find_sender_coord(QObject* square);
+
+    // Adds green outlines to squares where clicked piece can be moved.
+    void show_allowed_moves(Coord square);
+
+    // Moves active piece to given destination if possible
+    void try_move(Coord dest);
 };
 #endif // MAINWINDOW_HH
