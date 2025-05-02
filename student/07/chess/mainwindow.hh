@@ -60,11 +60,19 @@ private:
     // Returns coordinate of clicked square on gui board
     Coord find_sender_coord(QObject* square);
 
+    // Handles game logic when no piece is active
+    void handle_no_active_piece(shared_ptr<ChessPiece> piece, Coord square);
+
+    // Handles game logic when a piece is active
+    void handle_active_piece(shared_ptr<ChessPiece> piece, Coord square);
+
     // Adds green outlines to squares where clicked piece can be moved.
-    void show_allowed_moves(Coord square);
+    void show_allowed_moves(shared_ptr<ChessPiece> piece);
 
     // Moves active piece to given destination if possible
     void try_move(Coord dest);
+
+    void inactivate_piece();
 
     void update_info_text();
 };

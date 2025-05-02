@@ -22,16 +22,25 @@ MainWindow::~MainWindow()
 
 void MainWindow::handle_square_clicks()
 {
-    // Find coordinate of clicked square
-    Coord square = find_sender_coord(sender());
+    if (game_->get_game_state() == IN_PROGRESS)
+    {
+        // Find coordinate of clicked square
+        Coord square = find_sender_coord(sender());
 
-    if (active_piece_ == nullptr)
-    {
-        show_allowed_moves(square);
-    }
-    else
-    {
-        try_move(square);
+        // Retrieve piece from given coordinate
+        shared_ptr<ChessPiece> piece = gameboard_.get_piece_at(square);
+
+        // If no piece is active
+        if (active_piece_ == nullptr)
+        {
+            handle_no_active_piece(piece, square);
+        }
+
+        // If there is an active piece
+        else
+        {
+            handle_active_piece(piece, square);
+        }
     }
 }
 
@@ -171,10 +180,46 @@ Coord MainWindow::find_sender_coord(QObject *square)
     return NULL_COORD;
 }
 
-void MainWindow::show_allowed_moves(Coord square)
+void MainWindow::handle_no_active_piece(shared_ptr<ChessPiece> piece, Coord square)
 {
-    // Retrieve allowed moves for piece on given coordinate
-    shared_ptr<ChessPiece> piece = gameboard_.get_piece_at(square);
+    // Check that a piece of correct color was clicked
+    if (piece != nullptr)
+    {
+        ChessColor color = piece->get_color();
+
+        if (color == game_->get_current_turn())
+        {
+            show_allowed_moves(piece);
+            // Set given square and piece as active
+            active_piece_ = piece;
+            active_square_ = square;
+        }
+    }
+}
+
+void MainWindow::handle_active_piece(shared_ptr<ChessPiece> piece, Coord square)
+{
+    // If clicked empty square or opponent's piece
+    if (piece == nullptr || piece->get_color() !=
+                                game_->get_current_turn())
+    {
+        try_move(square);
+        inactivate_piece();
+    }
+    // If clicked another one of own pieces
+    else
+    {
+        inactivate_piece();
+        show_allowed_moves(piece);
+        // Set given square and piece as active
+        active_piece_ = piece;
+        active_square_ = square;
+    }
+}
+
+void MainWindow::show_allowed_moves(shared_ptr<ChessPiece> piece)
+{
+    // Retrieve allowed squares for piece to move
     set<Coord> allowed_moves = piece->get_allowed_moves(gameboard_);
 
     // Add green outline to all those squares
@@ -188,18 +233,12 @@ void MainWindow::show_allowed_moves(Coord square)
         allowed_square->setStyleSheet("border: 4px solid green");
         colored_squares_.push_back(coord);
     }
-
-    // Set given square and piece as active
-    active_piece_ = piece;
-    active_square_ = square;
 }
 
 void MainWindow::try_move(Coord dest)
 {
     if (game_->make_move(active_piece_, dest))
     {
-        qDebug() << "possible";
-
         // Update gameboard
         gameboard_ = game_->get_board();
 
@@ -209,23 +248,6 @@ void MainWindow::try_move(Coord dest)
 
         update_info_text();
     }
-    else
-    {
-        qDebug() << "impossible";
-    }
-
-    // Remove green outlines of colored squares
-    for (Coord colored : colored_squares_)
-    {
-        set_image(colored.row, colored.col);
-    }
-
-    // Empty colored squares -vector
-    colored_squares_.clear();
-
-    // Disactivate active piece and square
-    active_piece_ = nullptr;
-    active_square_ = NULL_COORD;
 }
 
 void MainWindow::update_info_text()
@@ -244,4 +266,20 @@ void MainWindow::update_info_text()
     }
 
     info_->setText(info);
+}
+
+void MainWindow::inactivate_piece()
+{
+    // Remove green outlines of colored squares
+    for (Coord colored : colored_squares_)
+    {
+        set_image(colored.row, colored.col);
+    }
+
+    // Empty colored squares -vector
+    colored_squares_.clear();
+
+    // Inactivate active piece and square
+    active_piece_ = nullptr;
+    active_square_ = NULL_COORD;
 }
