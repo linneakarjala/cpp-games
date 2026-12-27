@@ -43,6 +43,8 @@ g++ *.cpp
 This is a simplified Chess game that is played through a GUI. The game is to be played by two players alternating turns on the same computer.
 The GUI shows the game board and an info label telling which player's turn it is. A detailed description of how to play the game can be found
 in the file "instructions.txt".  
+  
+![example screenshot of chess GUI](chess/chess-screenshot.png)
 ### My implementation  
 I have implemented the mainwindow class and the methods for the bishop, king, queen and rook. The main file and chess, chessboard, chesspiece,
 knight and pawn classes were provided by the assignment.  
